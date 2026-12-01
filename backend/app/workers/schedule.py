@@ -53,6 +53,7 @@ PARTIAL = {"cap", "quota", "rate_limit"}
 KEPT = {
     "result",
     "stop_reason",
+    "dependency_error",
     "coverage",
     "run_id",
     "known_ids",
