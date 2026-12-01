@@ -81,6 +81,7 @@ class Refresh:
         self._lease = None
         self._stop = None
         self._retry_at = None
+        self._dependency_error = None
 
     def _free_disk(self):
         return min(
@@ -98,6 +99,7 @@ class Refresh:
         due = due_boundary(datetime.fromtimestamp(self.clock(), timezone.utc))
         run_id = self.store.create_run("refresh", due)
         self._run_id, self._stop, self._retry_at = run_id, None, None
+        self._dependency_error = None
         state = self._state(run_id)
         self.bytes = int(state.get("bytes") or 0)
         self.known_ids = self._count_repositories()
@@ -412,10 +414,12 @@ class Refresh:
                 raise
             except LeaseLost:
                 raise
-            except Exception:
+            except Exception as error:
                 # Model, Milvus, disk and other infrastructure failures are
                 # resumable. Leave the repository pending and stop this run.
+                # Only the class name is kept: messages can hold paths/secrets.
                 self._stop = "dependency"
+                self._dependency_error = type(error).__name__[:64]
                 return
             self._outcome(run_id, repo_id, result["result"], None)
             return
@@ -612,6 +616,7 @@ class Refresh:
             "requests": self.requests,
             "retry_at": retry_at,
             "stop_reason": stop_reason,
+            "dependency_error": self._dependency_error,
             "coverage": "complete" if stop_reason == "finished" else "partial",
             "sweep_buckets": sweep_buckets,
             "cap": self._cap,

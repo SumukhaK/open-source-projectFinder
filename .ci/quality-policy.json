@@ -28,35 +28,11 @@
     },
     {
       "ecosystem": "npm",
-      "package": "glob",
-      "id": "GHSA-3g3m-2fjr-6pw4",
-      "version": "7.2.3",
-      "expires": "2026-11-30",
-      "reason": "Moderate: AbortSignal cancellation bypass allows post-timeout filesystem traversal; fixed only in glob 14.0.2+ (new major, released 2026-10-27/28). Reached only via Jest (@jest/reporters, babel-plugin-istanbul/test-exclude) at test time. No app code imports glob, it is absent from the exported iOS/Android/web bundles, and no caller relies on AbortSignal cancellation for a security boundary. Forcing glob 14 would break the glob 7 callback/sync API Jest uses. Owner-approved 2026-10-31; remove once upstream adopts a patched release."
-    },
-    {
-      "ecosystem": "npm",
-      "package": "glob",
-      "id": "GHSA-3g3m-2fjr-6pw4",
-      "version": "13.0.6",
-      "expires": "2026-11-30",
-      "reason": "Moderate: AbortSignal cancellation bypass allows post-timeout filesystem traversal; fixed only in glob 14.0.2+ (new major, released 2026-10-27/28). Reached only via Expo build tooling (@expo/cli, @expo/config, @expo/metro-config, @expo/fingerprint, @expo/config-plugins). No app code imports glob, it is absent from the exported iOS/Android/web bundles, and no caller relies on AbortSignal cancellation for a security boundary. Forcing glob 14 would break Expo's pinned tooling contract. Owner-approved 2026-10-31; remove once upstream adopts a patched release."
-    },
-    {
-      "ecosystem": "npm",
-      "package": "minimatch",
-      "id": "GHSA-g3hv-75wg-m249",
-      "version": "3.1.5",
-      "expires": "2026-11-30",
-      "reason": "Moderate: denial of service via globparts amplification; fixed only in minimatch 11.0.1+ (new major, released 2026-10-27). Reached only via ESLint (eslint, @eslint/*, eslint-plugin-import/react) and Jest (test-exclude, glob 7) at lint/test time. Patterns come from trusted local config, never from users, and the package is absent from the exported iOS/Android/web bundles. Forcing minimatch 11 would break the default-export API ESLint 9 and Jest 29 require. Owner-approved 2026-10-31; remove once upstream adopts a patched release."
-    },
-    {
-      "ecosystem": "npm",
       "package": "minimatch",
       "id": "GHSA-g3hv-75wg-m249",
       "version": "10.2.6",
-      "expires": "2026-11-30",
-      "reason": "Moderate: denial of service via globparts amplification; fixed only in minimatch 11.0.1+ (new major, released 2026-10-27). Reached only via Expo build tooling (glob 13, @expo/fingerprint) and @typescript-eslint at build/lint time. Patterns come from trusted local config, never from users, and the package is absent from the exported iOS/Android/web bundles. Forcing minimatch 11 would break Expo's pinned tooling contract. Owner-approved 2026-10-31; remove once upstream adopts a patched release."
+      "expires": "2026-12-31",
+      "reason": "Moderate: denial of service via globparts amplification; fixed only in minimatch 11.0.1+ (new major). After the 2026-12-01 patch-level lockfile refresh the only remaining path is Expo build tooling (expo -> @expo/fingerprint), at build time. Patterns come from trusted local config, never from users, and the package is absent from the exported iOS/Android/web bundles. npm audit's only fix is an Expo major change. Owner-approved 2026-12-01 (extended from 2026-11-30); remove once Expo adopts minimatch 11 or the Expo upgrade lands."
     },
     {
       "ecosystem": "npm",

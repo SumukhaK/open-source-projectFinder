@@ -830,3 +830,35 @@ def test_chunker_v2_refresh_reembeds_once_then_is_unchanged(tmp_path, monkeypatc
     assert replay["published"] == 0
     assert state.adapter.calls == calls
     assert len(state.vectors.upserts) == upserts
+
+
+def test_dependency_stop_reports_only_the_error_class(tmp_path, monkeypatch):
+    github = FakeGitHub()
+    github.add()
+    state = setup(tmp_path, github)
+    worker.ingest_one(state.runtime, REPO_ID, now=NOW)
+    from app.workers import refresh as refresh_module
+
+    def broken(*args, **kwargs):
+        raise OSError("private path /secret/token-like detail")
+
+    monkeypatch.setattr(refresh_module, "ingest_one", broken)
+    result = refresh_module.Refresh(state.runtime, clock=lambda: NOW.timestamp()).run(
+        refresh_cap=CAP
+    )
+
+    assert result["stop_reason"] == "dependency"
+    assert result["dependency_error"] == "OSError"
+    assert "secret" not in json.dumps(result)
+
+
+def test_a_clean_refresh_reports_no_dependency_error(tmp_path):
+    github = FakeGitHub()
+    github.add()
+    state = setup(tmp_path, github)
+    worker.ingest_one(state.runtime, REPO_ID, now=NOW)
+
+    result = api()(state.runtime, clock=lambda: NOW.timestamp()).run(refresh_cap=CAP)
+
+    assert result["stop_reason"] == "finished"
+    assert result["dependency_error"] is None
