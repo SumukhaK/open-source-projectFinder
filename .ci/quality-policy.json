@@ -17,5 +17,70 @@
       "lines": 95
     }
   },
-  "dependency_exceptions": []
+  "dependency_exceptions": [
+    {
+      "ecosystem": "npm",
+      "package": "glob",
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "version": "7.2.3",
+      "expires": "2027-03-31",
+      "reason": "Moderate: absolute ignore pattern bypassed when root/cwd contains braces; fixed only in glob >=14.0.6. Reached only via Jest 29 (jest-config, @jest/reporters, jest-runtime, test-exclude) at test time, with trusted local paths and patterns. Jest 29 and test-exclude use glob 7's callback API, so an override would break them; Jest 30 still ships glob 13 (also affected). Owner-approved 2026-12-17; recheck with the Expo 58 / Jest 30 work."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "css-what",
+      "id": "GHSA-4x64-245j-54h4",
+      "version": "6.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: css-what selector parsing/serialising (CSS injection, stack exhaustion); fixed only in css-what 8.1.0 (ESM-only, needs css-select 7). Reached via react-native-svg -> css-select 5; react-native-svg 15.16.x still requires css-select ^5. The app never calls SvgCss/SvgXml, so no untrusted CSS is parsed, and no css-what code is in the exported iOS/Android/web bundles (checked 2026-12-17). Owner-approved 2026-12-17; remove once react-native-svg adopts css-select 7."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "css-what",
+      "id": "GHSA-2xp8-p559-r942",
+      "version": "6.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: css-what selector parsing/serialising (CSS injection, stack exhaustion); fixed only in css-what 8.1.0 (ESM-only, needs css-select 7). Reached via react-native-svg -> css-select 5; react-native-svg 15.16.x still requires css-select ^5. The app never calls SvgCss/SvgXml, so no untrusted CSS is parsed, and no css-what code is in the exported iOS/Android/web bundles (checked 2026-12-17). Owner-approved 2026-12-17; remove once react-native-svg adopts css-select 7."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "css-what",
+      "id": "GHSA-9j36-46c5-8qff",
+      "version": "6.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: css-what selector parsing/serialising (CSS injection, stack exhaustion); fixed only in css-what 8.1.0 (ESM-only, needs css-select 7). Reached via react-native-svg -> css-select 5; react-native-svg 15.16.x still requires css-select ^5. The app never calls SvgCss/SvgXml, so no untrusted CSS is parsed, and no css-what code is in the exported iOS/Android/web bundles (checked 2026-12-17). Owner-approved 2026-12-17; remove once react-native-svg adopts css-select 7."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4403",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4404",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4405",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4406",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    }
+  ]
 }
