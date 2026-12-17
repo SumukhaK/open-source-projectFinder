@@ -17,38 +17,5 @@
       "lines": 95
     }
   },
-  "dependency_exceptions": [
-    {
-      "ecosystem": "npm",
-      "package": "deepmerge",
-      "id": "GHSA-gcqx-w48m-w2h4",
-      "version": "4.3.1",
-      "expires": "2026-12-31",
-      "reason": "Low-severity prototype poisoning; no patched release exists (4.3.1 is latest). Reached only via @expo/config (build-time config) and jest-config (tests) merging trusted local config; absent from the exported iOS/Android/web bundles (checked 2026-10-28). npm audit's only fix is an Expo/Jest major downgrade, which policy forbids. Owner-approved 2026-10-28; recheck for a patch or upstream replacement before expiry."
-    },
-    {
-      "ecosystem": "npm",
-      "package": "minimatch",
-      "id": "GHSA-g3hv-75wg-m249",
-      "version": "10.2.6",
-      "expires": "2026-12-31",
-      "reason": "Moderate: denial of service via globparts amplification; fixed only in minimatch 11.0.1+ (new major). After the 2026-12-01 patch-level lockfile refresh the only remaining path is Expo build tooling (expo -> @expo/fingerprint), at build time. Patterns come from trusted local config, never from users, and the package is absent from the exported iOS/Android/web bundles. npm audit's only fix is an Expo major change. Owner-approved 2026-12-01 (extended from 2026-11-30); remove once Expo adopts minimatch 11 or the Expo upgrade lands."
-    },
-    {
-      "ecosystem": "npm",
-      "package": "picomatch",
-      "id": "GHSA-fc5q-39xc-vjpf",
-      "version": "2.3.2",
-      "expires": "2026-12-31",
-      "reason": "High: ReDoS through single-branch repeated extglobs (GHSA-fc5q-39xc-vjpf, affects <=4.0.7); no patched release exists (4.0.7 is latest, checked 2026-11-18) and npm audit's only fix is a react-native semver-major change. Reached only via Jest (jest-util, jest-haste-map/anymatch, micromatch) at test time. Glob patterns come from trusted local config, never from users; picomatch is not referenced by react-native Libraries or expo runtime code and is absent from the exported app bundles. Owner-approved 2026-11-18; remove once a patched picomatch is released and adopted upstream."
-    },
-    {
-      "ecosystem": "npm",
-      "package": "picomatch",
-      "id": "GHSA-fc5q-39xc-vjpf",
-      "version": "4.0.7",
-      "expires": "2026-12-31",
-      "reason": "High: ReDoS through single-branch repeated extglobs (GHSA-fc5q-39xc-vjpf, affects <=4.0.7); no patched release exists (4.0.7 is latest, checked 2026-11-18) and npm audit's only fix is a react-native semver-major change. Reached only via Expo build tooling (@expo/cli, @expo/metro-config) and react-native's tinyglobby/fdir file scanning at build time. Glob patterns come from trusted local config, never from users; picomatch is not referenced by react-native Libraries or expo runtime code and is absent from the exported app bundles. Owner-approved 2026-11-18; remove once a patched picomatch is released and adopted upstream."
-    }
-  ]
+  "dependency_exceptions": []
 }
