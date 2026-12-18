@@ -88,7 +88,7 @@ See [technical requirements](REQUIREMENTS.md), [plain-language scope](SCOPE.md),
 
 The free-tool pipeline runs pytest/Jest with coverage gates, Ruff/ESLint/TypeScript, Bandit and TypeScript security rules, dependency auditing, redacted full-history secret scans and platform bundle exports. A reviewed merge must match the exact reviewed commit and have successful CI. No manually configured scanner keys or paid services. See [quality pipeline, local commands and limitations](docs/QUALITY_PIPELINE.md).
 
-Sanitized local crash events and a mobile retry screen are implemented; production crash aggregation and deployment remain planned. One narrow, expiring dependency audit exception remains (deepmerge 4.3.1, low severity, build/test tooling only, expires 2026-12-31); node-forge was updated to the patched 1.4.2.
+Sanitized local crash events and a mobile retry screen are implemented; production crash aggregation and deployment remain planned. The Dec 2026 deepmerge, picomatch and minimatch exceptions are gone (two advisories withdrawn; a scoped npm override moves `@expo/fingerprint` to minimatch 11). Narrow, owner-approved exceptions remain for glob 7.2.3 (Jest) and css-what 6.2.2 (react-native-svg, not in app bundles) until 2027-03-31, and orjson 3.13.0 (no fix yet, via pymilvus) until 2027-01-31; see `.ci/quality-policy.json`.
 
 ## Planned voice assistant
 

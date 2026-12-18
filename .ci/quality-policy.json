@@ -20,35 +20,67 @@
   "dependency_exceptions": [
     {
       "ecosystem": "npm",
-      "package": "deepmerge",
-      "id": "GHSA-gcqx-w48m-w2h4",
-      "version": "4.3.1",
-      "expires": "2026-12-31",
-      "reason": "Low-severity prototype poisoning; no patched release exists (4.3.1 is latest). Reached only via @expo/config (build-time config) and jest-config (tests) merging trusted local config; absent from the exported iOS/Android/web bundles (checked 2026-10-28). npm audit's only fix is an Expo/Jest major downgrade, which policy forbids. Owner-approved 2026-10-28; recheck for a patch or upstream replacement before expiry."
+      "package": "glob",
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "version": "7.2.3",
+      "expires": "2027-03-31",
+      "reason": "Moderate: absolute ignore pattern bypassed when root/cwd contains braces; fixed only in glob >=14.0.6. Reached only via Jest 29 (jest-config, @jest/reporters, jest-runtime, test-exclude) at test time, with trusted local paths and patterns. Jest 29 and test-exclude use glob 7's callback API, so an override would break them; Jest 30 still ships glob 13 (also affected). Owner-approved 2026-12-17; recheck with the Expo 58 / Jest 30 work."
     },
     {
       "ecosystem": "npm",
-      "package": "minimatch",
-      "id": "GHSA-g3hv-75wg-m249",
-      "version": "10.2.6",
-      "expires": "2026-12-31",
-      "reason": "Moderate: denial of service via globparts amplification; fixed only in minimatch 11.0.1+ (new major). After the 2026-12-01 patch-level lockfile refresh the only remaining path is Expo build tooling (expo -> @expo/fingerprint), at build time. Patterns come from trusted local config, never from users, and the package is absent from the exported iOS/Android/web bundles. npm audit's only fix is an Expo major change. Owner-approved 2026-12-01 (extended from 2026-11-30); remove once Expo adopts minimatch 11 or the Expo upgrade lands."
+      "package": "css-what",
+      "id": "GHSA-4x64-245j-54h4",
+      "version": "6.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: css-what selector parsing/serialising (CSS injection, stack exhaustion); fixed only in css-what 8.1.0 (ESM-only, needs css-select 7). Reached via react-native-svg -> css-select 5; react-native-svg 15.16.x still requires css-select ^5. The app never calls SvgCss/SvgXml, so no untrusted CSS is parsed, and no css-what code is in the exported iOS/Android/web bundles (checked 2026-12-17). Owner-approved 2026-12-17; remove once react-native-svg adopts css-select 7."
     },
     {
       "ecosystem": "npm",
-      "package": "picomatch",
-      "id": "GHSA-fc5q-39xc-vjpf",
-      "version": "2.3.2",
-      "expires": "2026-12-31",
-      "reason": "High: ReDoS through single-branch repeated extglobs (GHSA-fc5q-39xc-vjpf, affects <=4.0.7); no patched release exists (4.0.7 is latest, checked 2026-11-18) and npm audit's only fix is a react-native semver-major change. Reached only via Jest (jest-util, jest-haste-map/anymatch, micromatch) at test time. Glob patterns come from trusted local config, never from users; picomatch is not referenced by react-native Libraries or expo runtime code and is absent from the exported app bundles. Owner-approved 2026-11-18; remove once a patched picomatch is released and adopted upstream."
+      "package": "css-what",
+      "id": "GHSA-2xp8-p559-r942",
+      "version": "6.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: css-what selector parsing/serialising (CSS injection, stack exhaustion); fixed only in css-what 8.1.0 (ESM-only, needs css-select 7). Reached via react-native-svg -> css-select 5; react-native-svg 15.16.x still requires css-select ^5. The app never calls SvgCss/SvgXml, so no untrusted CSS is parsed, and no css-what code is in the exported iOS/Android/web bundles (checked 2026-12-17). Owner-approved 2026-12-17; remove once react-native-svg adopts css-select 7."
     },
     {
       "ecosystem": "npm",
-      "package": "picomatch",
-      "id": "GHSA-fc5q-39xc-vjpf",
-      "version": "4.0.7",
-      "expires": "2026-12-31",
-      "reason": "High: ReDoS through single-branch repeated extglobs (GHSA-fc5q-39xc-vjpf, affects <=4.0.7); no patched release exists (4.0.7 is latest, checked 2026-11-18) and npm audit's only fix is a react-native semver-major change. Reached only via Expo build tooling (@expo/cli, @expo/metro-config) and react-native's tinyglobby/fdir file scanning at build time. Glob patterns come from trusted local config, never from users; picomatch is not referenced by react-native Libraries or expo runtime code and is absent from the exported app bundles. Owner-approved 2026-11-18; remove once a patched picomatch is released and adopted upstream."
+      "package": "css-what",
+      "id": "GHSA-9j36-46c5-8qff",
+      "version": "6.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: css-what selector parsing/serialising (CSS injection, stack exhaustion); fixed only in css-what 8.1.0 (ESM-only, needs css-select 7). Reached via react-native-svg -> css-select 5; react-native-svg 15.16.x still requires css-select ^5. The app never calls SvgCss/SvgXml, so no untrusted CSS is parsed, and no css-what code is in the exported iOS/Android/web bundles (checked 2026-12-17). Owner-approved 2026-12-17; remove once react-native-svg adopts css-select 7."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4403",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4404",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4405",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "pip",
+      "package": "orjson",
+      "id": "PYSEC-2026-4406",
+      "version": "3.13.0",
+      "expires": "2027-01-31",
+      "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
     }
   ]
 }
