@@ -9,9 +9,9 @@ import { AudioModule, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { AccessibilityInfo, AppState, AppStateStatus, Linking } from 'react-native';
 import { fetch as summaryFetch } from 'expo/fetch';
 import { summaryStream } from './summary-stream';
-import { uploadRecording } from '../src/features/discovery/voice-api';
+import { uploadRecording } from '../src/features/discovery/api/voice';
 
-jest.mock('../src/features/discovery/voice-api', () => ({ ...jest.requireActual('../src/features/discovery/voice-api'), uploadRecording: jest.fn() }));
+jest.mock('../src/features/discovery/api/voice', () => ({ ...jest.requireActual('../src/features/discovery/api/voice'), uploadRecording: jest.fn() }));
 
 jest.mock('../src/features/discovery/api/discovery', () => ({
   ...jest.requireActual('../src/features/discovery/api/discovery'),

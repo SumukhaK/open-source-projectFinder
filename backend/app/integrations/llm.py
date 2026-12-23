@@ -118,7 +118,7 @@ def resolve_profile(settings: Settings) -> ResolvedProfile:
     )
 
 
-def build_client(settings: Settings) -> "LlmClient":
+def build_client(settings: Settings) -> LlmClient:
     return LlmClient(resolve_profile(settings))
 
 

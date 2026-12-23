@@ -69,6 +69,8 @@ Discovery API integration now exposes account-scoped app favourites and GitHub p
 
 ## Standalone GitHub search improvements
 
+> Retired: the keyword-only `POST /projects/search` route these requirements describe was removed in the December 2026 cleanup because no client used it. The keyword normalization rules below still apply to the hybrid keyword branch (`app.services.keyword_query`); the paging, sort and response-shape rules are historical.
+
 - Preserve ordinary `idea` normalization, the existing response fields and public-only/unarchived repository scope. Keyword extraction keeps letters, digits and combining marks of any script, so non-ASCII ideas are searchable instead of rejected or split mid-word.
 - Optional `per_page` accepts 1-100 and falls back to centralized `Settings.search_page_size` when omitted or null. Explicit sorts are `stars`, `forks` and `updated`; omitted or null sort uses best match. Sorting uses `desc` by default or explicit `asc`; an order supplied without a sort has no upstream effect. Response metadata reports the effective page size and sorting, including descending best match.
 - Preserve pages 1-50 and reject a page whose starting offset, calculated with the effective page size, is at least 1,000. Allow a partial final page starting within that window.

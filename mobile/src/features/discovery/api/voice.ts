@@ -1,7 +1,7 @@
 import { fetch } from 'expo/fetch';
 import { File } from 'expo-file-system';
-import { authConfig } from '../../config/auth';
-import { voiceConfig } from '../../config/voice';
+import { authConfig } from '../../../config/auth';
+import { voiceConfig } from '../../../config/voice';
 
 export class VoiceError extends Error {
   constructor(public code: string, public retryable: boolean) {

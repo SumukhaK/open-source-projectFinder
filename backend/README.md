@@ -414,19 +414,11 @@ See [authentication design](../docs/AUTHENTICATION.md). Do not use GitHub access
 The lock includes patched cryptography and pinned free test/security tools. pytest-cov enforces the application coverage policy through scripts/quality.py; Ruff and Bandit check code. pip-audit scans the pinned dependency graph. Unhandled request crashes emit only a sanitized event, declared route template and exception class, without private error/request data. See [quality pipeline](../docs/QUALITY_PIPELINE.md) for local commands, coverage gates and limits of local crash capture.
 
 ## Discovery integration
-Authenticated endpoints: `POST /projects/search` accepts `{idea, page}` and optional `per_page`, `sort` and `order`; `GET /projects/{owner}/{name}` assembles public repository metadata, up to three releases, languages, README and twelve contributors. `GET /favourites`, `PUT /favourites/{owner}/{name}` and `DELETE /favourites/{owner}/{name}` persist app-local favourites per GitHub identity. Saving a favourite does not star it on GitHub.
+Authenticated endpoints: `GET /projects/{owner}/{name}` assembles public repository metadata, up to three releases, languages, README and twelve contributors. `GET /favourites`, `PUT /favourites/{owner}/{name}` and `DELETE /favourites/{owner}/{name}` persist app-local favourites per GitHub identity. Saving a favourite does not star it on GitHub.
 
-The standalone keyword search controls are implemented and verified by contract tests. Ordinary ideas retain the existing six-keyword normalization and public-only/unarchived repository scope. Missing GitHub sections return empty collections so the UI can omit them. Provider errors remain explicit errors rather than zero results. Favourite cards are saved snapshots; details fetch current public data. Milvus semantic matching, advanced query syntax and relevance evaluation remain planned.
+Search goes through the versioned hybrid route `POST /v1/projects/search` (below). The original keyword-only `POST /projects/search` route had no remaining client and was removed in the December 2026 codebase cleanup; its keyword compiler lives on in `app.services.keyword_query`, shared with the hybrid keyword branch.
 
-| Search field | Accepted values and default |
-| --- | --- |
-| `idea` | 2-1,000 characters; letters, digits and combining marks of any script form keywords (underscores and hyphens kept, other characters separate words); retained keywords must fit 256 characters, excluding the fixed qualifiers |
-| `page` | 1-50, default 1; starting offset must be below 1,000 using the effective page size |
-| `per_page` | 1-100; omission or null uses `Settings.search_page_size`, default 20 |
-| `sort` | `stars`, `forks`, `updated`; omission or null uses best match and omits upstream sorting parameters |
-| `order` | `desc` or `asc`, default `desc`; ignored without an explicit sort |
-
-Existing response fields are preserved; `per_page`, `sort` and `order` report effective values. Best match is represented as `sort: "relevance", order: "desc"`. Invalid input and pages return 422 before calling GitHub; an overlong keyword query is rejected without truncation. Search responses have a separate configurable `MAX_GITHUB_SEARCH_RESPONSE` budget of 1 MiB (1 KiB-2 MiB allowed); other GitHub reads retain the general 512 KiB default. Oversized provider responses remain explicit errors. When GitHub rate-limits a discovery read beyond the bounded retry budget, the 503 response carries `Retry-After` with GitHub's requested wait (60 seconds when GitHub gives no timing headers); other provider failures carry none. Searches use the signed-in user's own GitHub token, so GitHub's per-user search quota applies. Limits, timeouts and retries are centralized in Settings.
+Missing GitHub sections return empty collections so the UI can omit them. Provider errors remain explicit errors rather than empty results. Favourite cards are saved snapshots; details fetch current public data. When GitHub rate-limits a discovery read beyond the bounded retry budget, the 503 response carries `Retry-After` with GitHub's requested wait (60 seconds when GitHub gives no timing headers); other provider failures carry none. Reads use the signed-in user's own GitHub token. Limits, timeouts and retries are centralized in Settings.
 
 Contract tests use real API/session/storage/provider code with a mocked HTTP transport. A single direct public GitHub search verified that an ordinary 100-item payload exceeded the old general budget; this does not validate the application's live OAuth search flow or semantic relevance. Source: [GitHub Search API](https://docs.github.com/en/rest/search/search).
 # Source eligibility helpers (T10, merged)
@@ -455,10 +447,10 @@ service internally. See
 ## Keyword candidate source (T11, merged)
 
 `app.services.keyword_query` now holds the one bounded GitHub keyword compiler
-used by both the compatibility route and the internal candidate source. It keeps
+used by the internal candidate source (and, until its December 2026 removal,
+the legacy keyword route). It keeps
 the merged stop words, Unicode handling, six-keyword limit and 256-character
-bound. `POST /projects/search` still returns its existing response fields,
-default page size, sort/order defaults and 422 messages.
+bound.
 
 `app.services.keyword_candidates.GitHubKeywordCandidates.search(token, idea,
 filters=None)` requests one 100-item live page with the fixed public/unarchived

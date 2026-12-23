@@ -9,5 +9,5 @@ ruff>=0.16,<0.17
 pytest-cov>=7,<8
 bandit>=1.9,<2
 pip-audit>=2.10,<3
-# T01 local feasibility probe; imported lazily, not used by the API yet.
+# Milvus client for the archive branch (integrations/milvus.py).
 pymilvus==2.6.17

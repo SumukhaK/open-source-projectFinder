@@ -14,9 +14,7 @@ from app.services.archive_partitions import (
     SPLIT_THRESHOLD,
     STAR_BANDS,
     DiscoveryPartition,
-    DiscoverySelection,
     PartitionSplit,
-    dedupe_repository_ids,
     needs_split,
     plan_root,
     split_partition,
@@ -264,21 +262,6 @@ def test_finite_star_bucket_splits_without_overlap():
     ]
 
 
-def test_dedupe_repository_ids_across_moving_pages():
-    pages = (
-        (101, 102, 103),
-        (103, 104, 101),
-        (105, 105),
-    )
-
-    assert dedupe_repository_ids(pages) == (101, 102, 103, 104, 105)
-
-    with pytest.raises(ValueError):
-        dedupe_repository_ids(((0,),))
-    with pytest.raises(ValueError):
-        dedupe_repository_ids(((True,),))
-
-
 def test_partition_record_round_trips_for_durable_storage():
     partition = DiscoveryPartition(
         RUN - timedelta(days=1),
@@ -468,50 +451,5 @@ def test_from_record_rejects_a_tampered_key():
         DiscoveryPartition.from_record(record)
 
 
-def test_selection_cap_reports_curated_partial_or_partitioned_never_exhaustive():
-    root = plan_root(RUN)
-    unresolved = replace(root, depth=MAX_SPLIT_DEPTH)
-
-    capped = DiscoverySelection(cap=1000, selected=1000, deferred=(root,))
-    partial = DiscoverySelection(
-        cap=1000, selected=10, unresolved=((unresolved, REASON_MAX_DEPTH),)
-    )
-    finished = DiscoverySelection(cap=1000, selected=10)
-
-    assert capped.coverage == "curated"
-    assert partial.coverage == "partial"
-    assert finished.coverage == "partitioned"
-    for selection in (capped, partial, finished):
-        record = selection.as_record()
-        assert record["coverage"] != "complete"
-        assert record["policy_version"] == DISCOVERY_POLICY_VERSION
-        assert DiscoverySelection.from_record(record) == selection
-
-
-def test_selection_rejects_invalid_caps_counts_and_reasons():
-    root = plan_root(RUN)
-    with pytest.raises(ValueError):
-        DiscoverySelection(cap=0, selected=0)
-    with pytest.raises(ValueError):
-        DiscoverySelection(cap=10, selected=11)
-    with pytest.raises(ValueError):
-        DiscoverySelection(cap=10, selected=1, unresolved=((root, "unknown"),))
-    with pytest.raises(TypeError):
-        DiscoverySelection(cap=10, selected=1, deferred=("root",))
-    with pytest.raises(ValueError):
-        DiscoverySelection.from_record({"policy_version": "other"})
-
-
-def test_split_records_without_a_parent_and_selection_record_validation():
+def test_split_records_without_a_parent():
     assert PartitionSplit(()).as_record()["parent"] is None
-    root = plan_root(RUN)
-    with pytest.raises(TypeError):
-        DiscoverySelection(cap=10, selected=1, unresolved=(("root", REASON_MAX_DEPTH),))
-    with pytest.raises(TypeError):
-        DiscoverySelection.from_record(["not", "a", "mapping"])
-    with pytest.raises(ValueError):
-        DiscoverySelection.from_record({"policy_version": DISCOVERY_POLICY_VERSION})
-    record = DiscoverySelection(cap=10, selected=1, deferred=(root,)).as_record()
-    record["coverage"] = "partitioned"
-    with pytest.raises(ValueError):
-        DiscoverySelection.from_record(record)

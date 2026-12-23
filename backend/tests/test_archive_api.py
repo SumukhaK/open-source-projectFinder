@@ -714,21 +714,6 @@ def test_cursor_is_bound_to_the_resubmitted_idea_and_filters(serve):
         assert len(service.calls) == 1
 
 
-def test_legacy_search_is_unchanged(serve):
-    service = FakeService(result([card(1, 101)]))
-    with serve(FakeRuntime(pager(service))) as (client, _):
-        response = client.post(
-            "/projects/search",
-            headers=HEADERS,
-            json={"idea": "python web framework"},
-        )
-        assert response.status_code == 200
-        body = response.json()
-        assert body["source"] == "github_keywords"
-        assert body["items"][0]["full_name"] == "octocat/compass"
-        assert service.calls == []
-
-
 def test_unconfigured_signing_key_keeps_the_app_bootable(serve):
     with serve(None, hybrid_cursor_signing_key="") as (client, _):
         assert client.get("/health").status_code == 200
@@ -737,12 +722,7 @@ def test_unconfigured_signing_key_keeps_the_app_bootable(serve):
         )
         assert unavailable.status_code == 503
         assert unavailable.json()["detail"]["code"] == "SEARCH_UNAVAILABLE"
-        legacy = client.post(
-            "/projects/search",
-            headers=HEADERS,
-            json={"idea": "python web framework"},
-        )
-        assert legacy.status_code == 200
+        assert client.get("/favourites", headers=HEADERS).status_code == 200
 
 
 def test_status_requires_auth_and_returns_the_sanitized_runtime_view(serve):

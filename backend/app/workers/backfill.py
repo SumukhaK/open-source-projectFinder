@@ -8,6 +8,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.core.config import ARCHIVE_BACKFILL_CAP
 from app.integrations.archive_github import (
     ArchiveAuthenticationError,
     ArchiveForbidden,
@@ -61,8 +62,10 @@ class Backfill:
         A larger value lets licence and policy skips be replaced by further
         candidates until ``cap`` repositories are kept.
         """
-        if type(cap) is not int or not 1 <= cap <= 1000:
-            raise ValueError("--cap must be an integer from 1 through 1000")
+        if type(cap) is not int or not 1 <= cap <= ARCHIVE_BACKFILL_CAP:
+            raise ValueError(
+                f"--cap must be an integer from 1 through {ARCHIVE_BACKFILL_CAP}"
+            )
         examine = cap if examine is None else examine
         if type(examine) is not int or not cap <= examine <= EXAMINE_LIMIT:
             raise ValueError(

@@ -1,5 +1,5 @@
 import { fetch } from 'expo/fetch';
-import { discoveryConfig } from '../../config/discovery';
+import { discoveryConfig } from '../../../config/discovery';
 
 export async function streamSummary(names: string[], token: string, signal: AbortSignal, onText: (text: string) => void): Promise<{ text: string; summaryId: string | null }> {
   const response = await fetch(`${discoveryConfig.apiUrl}/v1/projects/search/summary`, {

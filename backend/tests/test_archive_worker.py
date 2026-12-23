@@ -95,12 +95,6 @@ class FakeReader:
         self.snapshot = snapshot
         self.requested = []
 
-    def acquire_by_id(self, repo_id):
-        self.requested.append(repo_id)
-        if repo_id != self.snapshot.metadata.repo_id:
-            raise AssertionError("worker requested the wrong repository id")
-        return self.snapshot
-
     def fetch_metadata_by_id(self, repo_id):
         self.requested.append(repo_id)
         return SimpleNamespace(metadata=self.snapshot.metadata)

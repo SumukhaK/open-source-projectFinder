@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 from app.core.archive_store import ArchiveStore
 from app.core.config import (
+    ARCHIVE_BACKFILL_CAP,
     ARCHIVE_BACKFILL_LICENSES,
     ARCHIVE_LEASE_SECONDS,
     MILVUS_TEXT_BYTES,
@@ -570,8 +571,14 @@ def _positive_id(value):
 
 
 def _backfill_cap(value):
-    if not value.isascii() or not value.isdigit() or not 1 <= int(value) <= 1000:
-        raise argparse.ArgumentTypeError("--cap must be an integer from 1 through 1000")
+    if (
+        not value.isascii()
+        or not value.isdigit()
+        or not 1 <= int(value) <= ARCHIVE_BACKFILL_CAP
+    ):
+        raise argparse.ArgumentTypeError(
+            f"--cap must be an integer from 1 through {ARCHIVE_BACKFILL_CAP}"
+        )
     return int(value)
 
 
@@ -598,9 +605,14 @@ def _sweep_buckets(value):
 
 
 def _refresh_cap(value):
-    if not value.isascii() or not value.isdigit() or not 0 <= int(value) <= 1000:
+    if (
+        not value.isascii()
+        or not value.isdigit()
+        or not 0 <= int(value) <= ARCHIVE_BACKFILL_CAP
+    ):
         raise argparse.ArgumentTypeError(
-            "--cap must be an integer from 0 through 1000 (0 means no new admissions)"
+            f"--cap must be an integer from 0 through {ARCHIVE_BACKFILL_CAP} "
+            "(0 means no new admissions)"
         )
     return int(value)
 

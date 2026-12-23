@@ -15,6 +15,7 @@ import shutil
 import uuid
 from datetime import datetime, timedelta, timezone
 
+from app.core.config import ARCHIVE_BACKFILL_CAP
 from app.integrations.archive_github import (
     ArchiveAuthenticationError,
     ArchiveForbidden,
@@ -94,8 +95,10 @@ class Refresh:
             raise ValueError(
                 f"--sweep-buckets must be an integer from 1 through {SWEEP_BUCKETS}"
             )
-        if type(refresh_cap) is not int or not 0 <= refresh_cap <= 1000:
-            raise ValueError("--cap must be an integer from 0 through 1000")
+        if type(refresh_cap) is not int or not 0 <= refresh_cap <= ARCHIVE_BACKFILL_CAP:
+            raise ValueError(
+                f"--cap must be an integer from 0 through {ARCHIVE_BACKFILL_CAP}"
+            )
         due = due_boundary(datetime.fromtimestamp(self.clock(), timezone.utc))
         run_id = self.store.create_run("refresh", due)
         self._run_id, self._stop, self._retry_at = run_id, None, None

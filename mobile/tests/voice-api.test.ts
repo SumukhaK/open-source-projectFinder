@@ -1,6 +1,6 @@
 import { fetch } from 'expo/fetch';
 import { File } from 'expo-file-system';
-import { uploadRecording } from '../src/features/discovery/voice-api';
+import { uploadRecording } from '../src/features/discovery/api/voice';
 
 beforeEach(() => { jest.clearAllMocks(); });
 
