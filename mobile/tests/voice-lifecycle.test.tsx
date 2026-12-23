@@ -4,9 +4,9 @@ import { AppState, AppStateStatus } from 'react-native';
 import { AudioModule } from 'expo-audio';
 import { File } from 'expo-file-system';
 import { useVoiceInput } from '../src/features/discovery/use-voice-input';
-import { uploadRecording, VoiceError } from '../src/features/discovery/voice-api';
+import { uploadRecording, VoiceError } from '../src/features/discovery/api/voice';
 
-jest.mock('../src/features/discovery/voice-api', () => ({ ...jest.requireActual('../src/features/discovery/voice-api'), uploadRecording: jest.fn() }));
+jest.mock('../src/features/discovery/api/voice', () => ({ ...jest.requireActual('../src/features/discovery/api/voice'), uploadRecording: jest.fn() }));
 // NativeAudioModule declares this constructor; the import plugin cannot resolve it.
 // eslint-disable-next-line import/namespace
 const { AudioRecorder } = AudioModule;

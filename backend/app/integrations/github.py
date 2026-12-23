@@ -159,7 +159,7 @@ class GitHubProvider:
                             delay = max(delay, float(reset) - time.time())
                         requested_wait = bool(retry_after or reset)
                     except (ValueError, TypeError, OverflowError):
-                        raise ProviderError()
+                        raise ProviderError() from None
                 if delay > self.settings.retry_max_delay:
                     raise ProviderError(math.ceil(delay) if requested_wait else None)
                 self.sleep(delay)

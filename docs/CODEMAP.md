@@ -36,7 +36,7 @@ Archive writes never happen in the API; they belong to the workers below.
 | Area | Files | Notes |
 | --- | --- | --- |
 | App, auth | `main.py` | App factory, `/health`, GitHub OAuth (`/auth/*`), router wiring |
-| Legacy discovery | `discovery.py` | `/projects/search`, project details, favourites |
+| Details, favourites | `discovery.py` | `GET /projects/{owner}/{name}`, `/favourites` (the legacy keyword-only `POST /projects/search` was removed in Dec 2026) |
 | Hybrid API | `api/archive.py`, `api/summary.py`, `api/voice.py`, `api/speech.py` | Versioned `/v1/*` routes, all authenticated |
 | Config | `core/config.py` | **Only** place settings are read (pydantic `Settings`; secrets are `SecretStr`) |
 | Stores | `core/store.py` (app DB), `core/archive_store.py` (private archive catalogue, migrations), `core/sqlite_runtime.py` | SQLite (WAL) |
@@ -54,7 +54,7 @@ model. Scripts with their own tests: `scripts/` (`quality.py` CI gates,
 
 Bulletproof-React layout (see `mobile/AGENTS.md`): `app/` composition,
 `features/auth`, `features/discovery` (search screen, cards, summary, voice
-hooks, API clients, cache), `features/branding`, shared `components/`,
+hooks, API clients in `api/`, cache), `features/branding`, shared `components/`,
 `hooks/`, `lib/` (theme), `config/` (branding tokens, public config only).
 
 ## Commands

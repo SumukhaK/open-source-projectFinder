@@ -4,7 +4,7 @@ import { discoveryConfig } from '../../../config/discovery';
 import { getThemeColors } from '../../../config/branding';
 import { useTheme } from '../../../lib/theme';
 import { useVoiceOutput } from '../use-voice-output';
-import { streamSummary } from '../summary-api';
+import { streamSummary } from '../api/summary';
 
 export function SummaryCard({ names, token, fromVoice, speech }: { names: string[]; token: string; fromVoice: boolean; speech: ReturnType<typeof useVoiceOutput> }) {
   const [summaryId, setSummaryId] = useState<string | null>(null);

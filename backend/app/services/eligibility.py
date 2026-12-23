@@ -231,14 +231,11 @@ class EligibilityService:
         )
         try:
             futures = {
-                pool.submit(self._fetch_metadata, repo_id, full_name, checked): (
-                    repo_id,
-                    checked,
-                )
+                pool.submit(self._fetch_metadata, repo_id, full_name, checked): repo_id
                 for repo_id, full_name, checked in pending
             }
             for future in as_completed(futures):
-                repo_id, checked = futures[future]
+                repo_id = futures[future]
                 try:
                     fetched[repo_id] = future.result()
                 except ArchiveAuthenticationError as error:

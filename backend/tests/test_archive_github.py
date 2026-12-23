@@ -1375,18 +1375,3 @@ def test_metadata_by_id_requires_a_positive_integer():
         reader.fetch_metadata_by_id(0)
 
     assert recorder.requests == []
-
-
-def test_acquire_by_id_resolves_metadata_then_readme():
-    reader, recorder = make_reader(
-        json_response(repo_payload()), json_response(readme_payload())
-    )
-
-    snapshot = reader.acquire_by_id(101)
-
-    assert snapshot.metadata.full_name == "owner/project"
-    assert snapshot.readme.text == "# Project\n"
-    assert [request.url.path for request in recorder.requests] == [
-        "/repositories/101",
-        "/repos/owner/project/readme",
-    ]

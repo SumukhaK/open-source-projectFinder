@@ -135,6 +135,13 @@ export function DiscoveryScreen({ token, user, onSignOut, signingOut, accountErr
     });
     return () => { sessionSeq.current += 1; cancelSearch(false); subscription.remove(); };
   }, [account, token, signingOut, cancelSearch, interruptRetry]);
+  // An expired session clears this account's cache and returns to sign-in.
+  const signOutIfUnauthorized = useCallback((failure: unknown) => {
+    if (!(failure instanceof DiscoveryApiError) || failure.status !== 401) return false;
+    void clearDiscoveryCache(account);
+    onUnauthorized();
+    return true;
+  }, [account, onUnauthorized]);
   const voice = useVoiceInput(account, token, text => {
     setIdea(text); setHeard(true);
     // A transcript that arrives mid-search fills the box but never starts a second search.
@@ -182,17 +189,12 @@ export function DiscoveryScreen({ token, user, onSignOut, signingOut, accountErr
         setFavourites(data.items);
         await saveCachedFavourites(account, data.items);
       } catch (failure) {
-        if (!active) return;
-        if (failure instanceof DiscoveryApiError && failure.status === 401) {
-          void clearDiscoveryCache(account);
-          onUnauthorized();
-          return;
-        }
+        if (!active || signOutIfUnauthorized(failure)) return;
         setFavouritesError('Unable to refresh favourites. Please try again.');
       }
     })();
     return () => { active = false; };
-  }, [account, token, onUnauthorized]);
+  }, [account, token, signOutIfUnauthorized]);
 
   useEffect(() => () => {
     sessionSeq.current += 1;
@@ -201,15 +203,9 @@ export function DiscoveryScreen({ token, user, onSignOut, signingOut, accountErr
   }, []);
 
   const failureMessage = (failure: unknown, fallback: string): string | null => {
-    if (failure instanceof DiscoveryApiError) {
-      if (failure.status === 401) {
-        void clearDiscoveryCache(account);
-        onUnauthorized();
-        return null;
-      }
-      return failure.message;
-    }
-    if (failure instanceof DiscoveryNetworkError || failure instanceof DiscoveryResponseError) return failure.message;
+    if (signOutIfUnauthorized(failure)) return null;
+    if (failure instanceof DiscoveryApiError
+      || failure instanceof DiscoveryNetworkError || failure instanceof DiscoveryResponseError) return failure.message;
     return fallback;
   };
 
@@ -372,11 +368,7 @@ export function DiscoveryScreen({ token, user, onSignOut, signingOut, accountErr
     } catch (failure) {
       if (session !== sessionSeq.current) return;
       setFavourites(previous);
-      if (failure instanceof DiscoveryApiError && failure.status === 401) {
-        void clearDiscoveryCache(account);
-        onUnauthorized();
-        return;
-      }
+      if (signOutIfUnauthorized(failure)) return;
       setFavouritesError('Unable to update favourites. Please try again.');
     } finally {
       setFavouriteBusy(null);

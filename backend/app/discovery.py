@@ -1,32 +1,15 @@
-"""Public GitHub read integration and app-local, account-scoped favourites."""
+"""Public repository details and app-local, account-scoped favourites."""
 
 import json
 import time
-from typing import Annotated, Literal
+from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Request
-from pydantic import BaseModel, Field, field_validator
 
 from app.integrations.github import ProviderError
-from app.services.keyword_query import GITHUB_SCOPE, compile_keyword_query
 
 Name = Annotated[str, Path(pattern=r"^[A-Za-z0-9_-][A-Za-z0-9_-]{0,99}$")]
 RepoName = Annotated[str, Path(pattern=r"^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}$")]
-
-
-class Idea(BaseModel):
-    idea: str = Field(min_length=2, max_length=1000)
-    page: int = Field(default=1, ge=1, le=50)
-    per_page: int | None = Field(default=None, ge=1, le=100)
-    sort: Literal["stars", "forks", "updated"] | None = None
-    order: Literal["desc", "asc"] = "desc"
-
-    @field_validator("idea")
-    @classmethod
-    def meaningful(cls, value):
-        if len(value.strip()) < 2:
-            raise ValueError("Describe your idea")
-        return value.strip()
 
 
 def summary(data):
@@ -86,47 +69,6 @@ def discovery_router(store, provider, cipher, current, settings):
         if not data or data.get("private") is not False:
             raise HTTPException(404, "Public repository not found")
         return data
-
-    @router.post("/projects/search")
-    def search(body: Idea, request: Request):
-        _, token = identity(request)
-        # Conservative keyword adapter, not semantic matching; user qualifiers cannot broaden scope.
-        query, problem = compile_keyword_query(body.idea)
-        if problem == "empty":
-            raise HTTPException(422, "Include a few project keywords")
-        if problem == "too_long":
-            raise HTTPException(422, "Search keywords must be at most 256 characters")
-        per_page = body.per_page or settings.search_page_size
-        if (body.page - 1) * per_page >= 1000:
-            raise HTTPException(
-                422, "Page starts beyond GitHub's first 1,000 search results"
-            )
-        order = body.order if body.sort is not None else "desc"
-        params = {
-            "q": query + " " + GITHUB_SCOPE,
-            "per_page": per_page,
-            "page": body.page,
-        }
-        if body.sort is not None:
-            params.update(sort=body.sort, order=order)
-        data = read(
-            token,
-            "/search/repositories",
-            params=params,
-            max_response_bytes=settings.max_github_search_response,
-        )
-        return {
-            "items": [
-                summary(item) for item in data["items"] if item.get("private") is False
-            ],
-            "total": data["total_count"],
-            "incomplete": data.get("incomplete_results", False),
-            "page": body.page,
-            "per_page": per_page,
-            "sort": body.sort or "relevance",
-            "order": order,
-            "source": "github_keywords",
-        }
 
     @router.get("/projects/{owner}/{name}")
     def details(owner: Name, name: RepoName, request: Request):
@@ -208,6 +150,5 @@ def discovery_router(store, provider, cipher, current, settings):
                 "DELETE FROM favourites WHERE github_id = ? AND full_name = ?",
                 (user["github_id"], owner + "/" + name),
             )
-        return None
 
     return router

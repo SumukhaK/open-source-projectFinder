@@ -5,7 +5,7 @@ import { AudioModule, RecordingPresets, setAudioModeAsync } from 'expo-audio';
 import { File } from 'expo-file-system';
 import * as Haptics from 'expo-haptics';
 import { voiceConfig } from '../../config/voice';
-import { uploadRecording, VoiceError } from './voice-api';
+import { uploadRecording, VoiceError } from './api/voice';
 // Expo declares this runtime constructor in NativeAudioModule, not a JS named export.
 // eslint-disable-next-line import/namespace
 const { AudioRecorder } = AudioModule;

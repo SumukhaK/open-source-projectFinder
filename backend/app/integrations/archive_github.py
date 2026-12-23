@@ -512,31 +512,6 @@ class ArchiveGitHubReader:
             cached_readme=cached_readme,
         )
 
-    def acquire_by_id(
-        self,
-        expected_repo_id,
-        *,
-        metadata_etag=None,
-        metadata_last_modified=None,
-        cached_metadata=None,
-        readme_etag=None,
-        readme_last_modified=None,
-        cached_readme=None,
-    ):
-        """Acquire one repository whose only identity is its numeric GitHub ID."""
-        metadata_result = self.fetch_metadata_by_id(
-            expected_repo_id,
-            etag=metadata_etag,
-            last_modified=metadata_last_modified,
-            cached=cached_metadata,
-        )
-        return self._snapshot(
-            metadata_result,
-            readme_etag=readme_etag,
-            readme_last_modified=readme_last_modified,
-            cached_readme=cached_readme,
-        )
-
     def _snapshot(
         self, metadata_result, *, readme_etag, readme_last_modified, cached_readme
     ):

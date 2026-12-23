@@ -1,5 +1,5 @@
 import { fetch } from 'expo/fetch';
-import { streamSummary } from '../src/features/discovery/summary-api';
+import { streamSummary } from '../src/features/discovery/api/summary';
 import { summaryStream } from './summary-stream';
 
 beforeEach(() => jest.mocked(fetch).mockReset());
