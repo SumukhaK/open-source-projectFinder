@@ -81,6 +81,70 @@
       "version": "3.13.0",
       "expires": "2027-01-31",
       "reason": "orjson serializer buffer overflows and loads() key-hash collision / released-memoryview bugs; no fixed release exists (3.13.0 is latest, checked 2026-12-17). Runtime path: pymilvus (requires orjson >=3.10.15, so no older pin) serialises our own Milvus params and decodes responses from our own Milvus/Zilliz instance; the API does not call orjson on user input. Short owner-approved window (2026-12-17); upgrade and remove as soon as a fixed orjson ships."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "domutils",
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "version": "3.2.2",
+      "expires": "2027-03-31",
+      "reason": "High: domutils traversal on deeply nested or wide documents (excessive CPU in removeSubsets()); fixed only in domutils 4.0.3, which is ESM-only and needs Node >=20.19, while css-select 5 loads it with require(). Reached via react-native-svg 15 -> css-select 5; the app never calls SvgCss/SvgXml, so no untrusted markup is parsed. Owner-approved 2026-12-23; remove once react-native-svg adopts css-select 7 (recheck with the css-what entries)."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "domutils",
+      "id": "GHSA-qx47-vpjg-465w",
+      "version": "3.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: domutils traversal on deeply nested or wide documents (quadratic find()/findAll()); fixed only in domutils 4.0.3, which is ESM-only and needs Node >=20.19, while css-select 5 loads it with require(). Reached via react-native-svg 15 -> css-select 5; the app never calls SvgCss/SvgXml, so no untrusted markup is parsed. Owner-approved 2026-12-23; remove once react-native-svg adopts css-select 7 (recheck with the css-what entries)."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "domutils",
+      "id": "GHSA-f3vc-4w2g-4762",
+      "version": "3.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: domutils traversal on deeply nested or wide documents (stack overflow in text extraction); fixed only in domutils 4.0.3, which is ESM-only and needs Node >=20.19, while css-select 5 loads it with require(). Reached via react-native-svg 15 -> css-select 5; the app never calls SvgCss/SvgXml, so no untrusted markup is parsed. Owner-approved 2026-12-23; remove once react-native-svg adopts css-select 7 (recheck with the css-what entries)."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "domutils",
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "version": "3.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: domutils traversal on deeply nested or wide documents (stack overflow in findOne()/existsOne()/getElementById()); fixed only in domutils 4.0.3, which is ESM-only and needs Node >=20.19, while css-select 5 loads it with require(). Reached via react-native-svg 15 -> css-select 5; the app never calls SvgCss/SvgXml, so no untrusted markup is parsed. Owner-approved 2026-12-23; remove once react-native-svg adopts css-select 7 (recheck with the css-what entries)."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "domutils",
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "version": "3.2.2",
+      "expires": "2027-03-31",
+      "reason": "Moderate: domutils traversal on deeply nested or wide documents (quadratic node position comparison); fixed only in domutils 4.0.3, which is ESM-only and needs Node >=20.19, while css-select 5 loads it with require(). Reached via react-native-svg 15 -> css-select 5; the app never calls SvgCss/SvgXml, so no untrusted markup is parsed. Owner-approved 2026-12-23; remove once react-native-svg adopts css-select 7 (recheck with the css-what entries)."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "domutils",
+      "id": "GHSA-67qx-9g9r-35qr",
+      "version": "3.2.2",
+      "expires": "2027-03-31",
+      "reason": "High: domutils traversal on deeply nested or wide documents (getFeed() media multiplication; the app never parses feeds); fixed only in domutils 4.0.3, which is ESM-only and needs Node >=20.19, while css-select 5 loads it with require(). Reached via react-native-svg 15 -> css-select 5; the app never calls SvgCss/SvgXml, so no untrusted markup is parsed. Owner-approved 2026-12-23; remove once react-native-svg adopts css-select 7 (recheck with the css-what entries)."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "parse5",
+      "id": "GHSA-wp8c-jm64-5g84",
+      "version": "7.3.0",
+      "expires": "2027-03-31",
+      "reason": "High: denial of service from incorrect low-surrogate pairing; fixed only in parse5 8.1.1 (ESM-only), while jsdom 20 requires parse5 7 via CommonJS. Reached only via jest-expo -> jest-environment-jsdom 29 -> jsdom 20 at test time, parsing our own test fixtures; not shipped in the app. Owner-approved 2026-12-23; recheck with the Expo 58 / Jest 30 work."
+    },
+    {
+      "ecosystem": "npm",
+      "package": "plist",
+      "id": "GHSA-rwwr-mcmf-whxp",
+      "version": "3.1.1",
+      "expires": "2027-03-31",
+      "reason": "High: uncontrolled recursion in the binary property-list parser; fixed only in plist 5.0.1 (ESM-only), while simple-plist loads plist 3 via CommonJS. Reached only via expo-splash-screen -> @expo/config-plugins -> xcode -> simple-plist during local prebuild, reading our own generated Xcode project files; not shipped in the app. Owner-approved 2026-12-23; recheck with the Expo 58 work."
     }
   ]
 }
